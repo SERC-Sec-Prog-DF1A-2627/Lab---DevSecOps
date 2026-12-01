@@ -1,0 +1,181 @@
+Captured 1 December 2026 · local CI-equivalent execution on Python 3.14.10
+The commands are the final steps from the workflow. No hosted run ID exists for this capture.
+
+--- red ---
+[pytest]
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- <workspace>/.build/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <workspace>/.build/ci-demo
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.9
+collecting ... collected 25 items
+
+tests/test_security.py::test_valid_login_establishes_session PASSED      [  4%]
+tests/test_security.py::test_invalid_login_does_not_authenticate PASSED  [  8%]
+tests/test_security.py::test_anonymous_private_request_redirects_to_login[/tickets] PASSED [ 12%]
+tests/test_security.py::test_anonymous_private_request_redirects_to_login[/tickets/1] PASSED [ 16%]
+tests/test_security.py::test_anonymous_private_request_redirects_to_login[/tickets/new] PASSED [ 20%]
+tests/test_security.py::test_owner_can_open_ticket PASSED                [ 24%]
+tests/test_security.py::test_non_owner_is_denied PASSED                  [ 28%]
+tests/test_security.py::test_bob_can_open_his_ticket PASSED              [ 32%]
+tests/test_security.py::test_missing_ticket_returns_generic_404 PASSED   [ 36%]
+tests/test_security.py::test_listing_and_search_remain_owner_scoped PASSED [ 40%]
+tests/test_security.py::test_invalid_title_does_not_write[   ] PASSED    [ 44%]
+tests/test_security.py::test_invalid_title_does_not_write[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [ 48%]
+tests/test_security.py::test_invalid_description_does_not_write PASSED   [ 52%]
+tests/test_security.py::test_valid_submission_uses_session_owner_and_escapes_text PASSED [ 56%]
+tests/test_security.py::test_ticket_creation_requires_valid_csrf[None] PASSED [ 60%]
+tests/test_security.py::test_ticket_creation_requires_valid_csrf[invalid-demo-token] PASSED [ 64%]
+tests/test_security.py::test_login_and_logout_require_csrf PASSED        [ 68%]
+tests/test_security.py::test_logout_clears_session PASSED                [ 72%]
+tests/test_security.py::test_internal_error_has_generic_response PASSED  [ 76%]
+tests/test_validation.py::test_empty_title_is_invalid PASSED             [ 80%]
+tests/test_validation.py::test_whitespace_title_is_invalid PASSED        [ 84%]
+tests/test_validation.py::test_overlong_title_is_invalid PASSED          [ 88%]
+tests/test_validation.py::test_maximum_title_is_valid FAILED             [ 92%]
+tests/test_validation.py::test_title_length_is_measured_after_trimming FAILED [ 96%]
+tests/test_validation.py::test_description_boundaries PASSED             [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_maximum_title_is_valid __________________________
+
+    def test_maximum_title_is_valid():
+        # A literal boundary makes the requirement explicit in the test.
+>       assert validate_title("x" * 60) is True
+E       AssertionError: assert False is True
+E        +  where False = validate_title(('x' * 60))
+
+tests/test_validation.py:18: AssertionError
+_________________ test_title_length_is_measured_after_trimming _________________
+
+    def test_title_length_is_measured_after_trimming():
+>       assert validate_title(" " + ("x" * 60) + " ") is True
+E       AssertionError: assert False is True
+E        +  where False = validate_title(((' ' + ('x' * 60)) + ' '))
+
+tests/test_validation.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_validation.py::test_maximum_title_is_valid - AssertionError...
+FAILED tests/test_validation.py::test_title_length_is_measured_after_trimming
+========================= 2 failed, 23 passed in 4.71s =========================
+pytest exit status: 1
+
+[Bandit]
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.14.10
+Run started:2026-12-01 07:44:08.991208+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 221
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
+Bandit exit status: 0
+
+[pip-audit]
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+No known vulnerabilities found
+pip-audit exit status: 0
+
+Aggregate exit status: 1
+Command exit status: 1
+
+--- green ---
+[pytest]
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- <workspace>/.build/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <workspace>/.build/ci-demo
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.9
+collecting ... collected 25 items
+
+tests/test_security.py::test_valid_login_establishes_session PASSED      [  4%]
+tests/test_security.py::test_invalid_login_does_not_authenticate PASSED  [  8%]
+tests/test_security.py::test_anonymous_private_request_redirects_to_login[/tickets] PASSED [ 12%]
+tests/test_security.py::test_anonymous_private_request_redirects_to_login[/tickets/1] PASSED [ 16%]
+tests/test_security.py::test_anonymous_private_request_redirects_to_login[/tickets/new] PASSED [ 20%]
+tests/test_security.py::test_owner_can_open_ticket PASSED                [ 24%]
+tests/test_security.py::test_non_owner_is_denied PASSED                  [ 28%]
+tests/test_security.py::test_bob_can_open_his_ticket PASSED              [ 32%]
+tests/test_security.py::test_missing_ticket_returns_generic_404 PASSED   [ 36%]
+tests/test_security.py::test_listing_and_search_remain_owner_scoped PASSED [ 40%]
+tests/test_security.py::test_invalid_title_does_not_write[   ] PASSED    [ 44%]
+tests/test_security.py::test_invalid_title_does_not_write[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [ 48%]
+tests/test_security.py::test_invalid_description_does_not_write PASSED   [ 52%]
+tests/test_security.py::test_valid_submission_uses_session_owner_and_escapes_text PASSED [ 56%]
+tests/test_security.py::test_ticket_creation_requires_valid_csrf[None] PASSED [ 60%]
+tests/test_security.py::test_ticket_creation_requires_valid_csrf[invalid-demo-token] PASSED [ 64%]
+tests/test_security.py::test_login_and_logout_require_csrf PASSED        [ 68%]
+tests/test_security.py::test_logout_clears_session PASSED                [ 72%]
+tests/test_security.py::test_internal_error_has_generic_response PASSED  [ 76%]
+tests/test_validation.py::test_empty_title_is_invalid PASSED             [ 80%]
+tests/test_validation.py::test_whitespace_title_is_invalid PASSED        [ 84%]
+tests/test_validation.py::test_overlong_title_is_invalid PASSED          [ 88%]
+tests/test_validation.py::test_maximum_title_is_valid PASSED             [ 92%]
+tests/test_validation.py::test_title_length_is_measured_after_trimming PASSED [ 96%]
+tests/test_validation.py::test_description_boundaries PASSED             [100%]
+
+============================== 25 passed in 4.70s ==============================
+pytest exit status: 0
+
+[Bandit]
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.14.10
+Run started:2026-12-01 07:44:23.831854+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 221
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
+Bandit exit status: 0
+
+[pip-audit]
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+No known vulnerabilities found
+pip-audit exit status: 0
+
+Aggregate exit status: 0
+Command exit status: 0

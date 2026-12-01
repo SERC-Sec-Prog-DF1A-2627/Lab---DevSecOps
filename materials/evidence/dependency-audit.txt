@@ -1,0 +1,24 @@
+Captured on 1 December 2026 · pip-audit 2.10.1 · PyPI advisory service
+The historical manifest was used for lookup only. Duplicate PYSEC rows have the same ID.
+
+--- historical-before ---
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+Found 2 known vulnerabilities in 1 package
+Name   Version ID              Fix Versions
+------ ------- --------------- ------------
+jinja2 3.1.5   PYSEC-2026-1471 3.1.6
+jinja2 3.1.5   PYSEC-2026-1471 3.1.6
+Exit status: 1
+
+--- historical-after ---
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+No known vulnerabilities found
+Exit status: 0
+
+--- runtime-audit ---
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+No known vulnerabilities found
+Exit status: 0

@@ -1,0 +1,60 @@
+name: Security CI
+'on': [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Behaviour tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out this revision
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.14.10'
+      - name: Install pinned runtime and teaching tools
+        run: 'python -m pip install --only-binary=:all: -r requirements.txt -r requirements-dev.txt'
+      - name: Verify behaviour
+        run: exit 2 # TODO exercise 4: run the pytest suite
+
+  static:
+    name: Static analysis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out this revision
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.14.10'
+      - name: Install pinned runtime and teaching tools
+        run: 'python -m pip install --only-binary=:all: -r requirements.txt -r requirements-dev.txt'
+      - name: Scan application source
+        run: exit 2 # TODO exercise 4: run Bandit on app modules
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out this revision
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.14.10'
+      - name: Install pinned runtime and teaching tools
+        run: 'python -m pip install --only-binary=:all: -r requirements.txt -r requirements-dev.txt'
+      - name: Audit pinned runtime dependencies
+        run: exit 2 # TODO exercise 4: audit requirements.txt without resolving it
