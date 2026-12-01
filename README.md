@@ -1,8 +1,6 @@
 # Lab - DevSecOps and software supply-chain security
 
-Cloud Security and Secure Programming · Level 6 · Week commencing 30 November 2026 · 120 minutes
-
-This repository contains everything you need for one 120-minute block. Follow the timed instructions in order, whether you are in class or catching up independently.
+This lab explores software supply-chain risks, audits dependencies for known vulnerabilities, builds security checks into CI, and uses the evidence to make release decisions.
 
 ## Start here
 
