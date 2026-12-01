@@ -97,7 +97,7 @@ If Actions is disabled or queued, run the three commands from the completed work
 
 In your own words, identify one risk each addressed by read-only `contents` permission, trusted full action SHA pins, keeping secrets out of these checks and pinning dependencies. Where would you verify whether a failed check blocks a merge? A ruleset or branch protection with required check contexts applies that enforcement. Distinguish a green pipeline from approval to release.
 
-**Core hand-in** includes the completed workflow, a red/green status record and a brief permissions and scope explanation in [your exercise folder](../solutions/exercise-4/README.md). **Extensions** include mapping required checks for a protected branch with tutor permission, verifying action release provenance, or proposing separate dependency audit coverage for the development environment.
+**Core hand-in** includes the completed workflow, a red/green status record and a brief permissions and scope explanation in the [CI evidence log](../materials/worksheets/exercise-4-ci-evidence-log.md). **Extensions** include mapping required checks for a protected branch with tutor permission, verifying action release provenance, or proposing separate dependency audit coverage for the development environment.
 
 | Symptom | Check |
 |---|---|

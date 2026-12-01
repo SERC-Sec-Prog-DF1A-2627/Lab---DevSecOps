@@ -46,7 +46,7 @@ In the captured run the updated historical lookup had no known vulnerabilities a
 
 ## 4. Evidence · 5 minutes
 
-Submit the before/after version and advisory ID, your exposure and compatibility judgement, the manifest edit, and audit and test evidence. Label any fallback excerpt with its date and source. Give one limit of SCA, for example whether it can evaluate a lookalike package or an unknown weakness. Keep your records in [your exercise folder](../solutions/exercise-3/README.md).
+Submit the before/after version and advisory ID, your exposure and compatibility judgement, the manifest edit, and audit and test evidence. Label any fallback excerpt with its date and source. Give one limit of SCA, for example whether it can evaluate a lookalike package or an unknown weakness. Use the [advisory record](../materials/worksheets/exercise-3-advisory-record.md) for your evidence.
 
 **Extensions.** Trace a second transitive dependency with `python -m pip show Flask`, generate an SBOM using the CycloneDX option in `pip-audit --help` when available, investigate Dependabot's advisory notifications, or compare version pins with hashes.
 

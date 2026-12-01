@@ -65,7 +65,6 @@ Tests get independent temporary databases. Use Git diff or a fresh extraction of
 | `tests/conftest.py` | Provides a temporary database, Flask test client, and helpers to send genuine CSRF tokens. |
 | `requirements.txt` and `requirements-dev.txt` | Pin the app packages and the assessment tools separately. |
 | `.devcontainer/` | Selects a Python image and installs dependencies for a new Codespace. |
-| `solutions/` | Folders for your own completed work and evidence. Use each exercise link below to get started. |
 
 ## If setup stalls
 
@@ -81,7 +80,3 @@ Tests get independent temporary databases. Use Git diff or a fresh extraction of
 
 Use the app privately with the supplied fictional data. The repository contains exercises and teaching fixtures for a disposable workspace.
 
-## Your exercise folders
-
-- [Exercise 3](solutions/exercise-3/README.md)
-- [Exercise 4](solutions/exercise-4/README.md)
