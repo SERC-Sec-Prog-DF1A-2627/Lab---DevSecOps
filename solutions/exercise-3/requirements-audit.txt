@@ -1,0 +1,2 @@
+# Exercise 3 only. Advisory lookup input. Never install this file.
+jinja2==3.1.6
